@@ -1,0 +1,1062 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kithul & Crumb — Artisanal Sourdough & Craft Bakes</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FAF6F0',
+            parchment: '#F3ECE1',
+            espresso: '#2C1E16',
+            cocoa: '#5C4335',
+            crust: '#C86D3B',
+            crustDark: '#A85528',
+            kithul: '#E5A93C',
+            card: '#FFFDF9',
+          },
+          fontFamily: {
+            serif: ['Fraunces', 'Georgia', 'serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          boxShadow: {
+            warm: '0 12px 32px -8px rgba(44, 30, 22, 0.08)',
+            warmLg: '0 20px 44px -12px rgba(44, 30, 22, 0.14)',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      background-color: #FAF6F0;
+      color: #2C1E16;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-7px) rotate(1.5deg); }
+    }
+
+    @keyframes talkBounce {
+      0%, 100% { transform: scale(1, 1); }
+      35% { transform: scale(1.04, 0.96); }
+      70% { transform: scale(0.98, 1.03); }
+    }
+
+    @keyframes steamRise {
+      0% { opacity: 0; transform: translateY(4px) scale(0.95); }
+      50% { opacity: 0.75; }
+      100% { opacity: 0; transform: translateY(-14px) scale(1.08); }
+    }
+
+    .mascot-float {
+      animation: floatSlow 3.8s ease-in-out infinite;
+    }
+
+    .mascot-talking {
+      animation: talkBounce 0.45s ease-in-out infinite;
+    }
+
+    .steam-1 { animation: steamRise 2.8s ease-out infinite; }
+    .steam-2 { animation: steamRise 2.8s ease-out 0.9s infinite; }
+    .steam-3 { animation: steamRise 2.8s ease-out 1.8s infinite; }
+
+    /* Speech bubble tail */
+    .speech-bubble::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-width: 10px 10px 0;
+      border-style: solid;
+      border-color: #FFFDF9 transparent transparent transparent;
+    }
+
+    @media (min-width: 768px) {
+      .speech-bubble::after {
+        bottom: auto;
+        top: 50%;
+        left: -10px;
+        transform: translateY(-50%);
+        border-width: 10px 10px 10px 0;
+        border-color: transparent #FFFDF9 transparent transparent;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-kithul/30 selection:text-espresso">
+
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-40 bg-cream/90 backdrop-blur-md border-b border-espresso/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-2.5 group">
+        <span class="w-9 h-9 rounded-2xl bg-crust text-white flex items-center justify-center font-serif font-bold text-lg shadow-sm group-hover:scale-105 transition">
+          K
+        </span>
+        <span class="font-serif font-bold text-xl tracking-tight text-espresso">
+          Kithul <span class="text-crust">&amp;</span> Crumb
+        </span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-cocoa">
+        <a href="#features" class="hover:text-crust transition">Our Craft</a>
+        <a href="#box-builder" class="hover:text-crust transition">Box Builder</a>
+        <a href="#pricing" class="hover:text-crust transition">Weekly Tiers</a>
+        <a href="#how-we-built-this" class="hover:text-crust transition">How We Built This</a>
+      </nav>
+
+      <a href="#box-builder" class="inline-flex items-center gap-2 bg-espresso hover:bg-crust text-white text-sm font-semibold px-4 py-2.5 rounded-full transition shadow-sm">
+        <span>My Box</span>
+        <span id="nav-cart-count" class="bg-kithul text-espresso text-xs font-bold px-2 py-0.5 rounded-full">2</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- 1. HERO SECTION: Startup Name, Tagline, CTA Button + 2. TALKING MASCOT -->
+  <section class="relative pt-10 pb-16 sm:pt-16 sm:pb-24 overflow-hidden">
+    <!-- Subtle warm radial glow -->
+    <div class="pointer-events-none absolute -top-24 right-0 w-96 h-96 bg-kithul/15 rounded-full blur-3xl"></div>
+    <div class="pointer-events-none absolute bottom-0 -left-20 w-80 h-80 bg-crust/10 rounded-full blur-3xl"></div>
+
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+      <!-- Left: Startup Name, Tagline, and Buttons -->
+      <div class="lg:col-span-7 text-center lg:text-left">
+        <div class="inline-flex items-center gap-2 bg-parchment border border-espresso/10 px-3.5 py-1.5 rounded-full text-xs font-semibold text-cocoa mb-5">
+          <span class="w-2 h-2 rounded-full bg-crust animate-pulse"></span>
+          <span>Colombo's Small-Batch Sourdough &amp; Pastry Shop</span>
+        </div>
+
+        <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-espresso leading-[1.12]">
+          Kithul <span class="text-crust italic">&amp;</span> Crumb
+        </h1>
+
+        <p class="mt-4 sm:mt-5 text-lg sm:text-xl text-cocoa max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+          Slow-fermented sourdough &amp; warm Sri Lankan craft bakes — infused with organic Ceylon cinnamon, pure Kithul treacle, and single-estate butter, delivered fresh every morning.
+        </p>
+
+        <div class="mt-8 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5">
+          <a href="#box-builder" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-crust hover:bg-crustDark text-white font-semibold px-7 py-4 rounded-2xl shadow-warm transition transform hover:-translate-y-0.5 text-base">
+            <span>Build Your Pastry Box</span>
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+            </svg>
+          </a>
+          <a href="#pricing" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-card hover:bg-parchment text-espresso border border-espresso/15 font-semibold px-6 py-4 rounded-2xl transition text-base">
+            <span>View LKR Subscriptions</span>
+          </a>
+        </div>
+
+        <div class="mt-8 pt-6 border-t border-espresso/10 flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-2 text-xs sm:text-sm text-cocoa font-medium">
+          <span class="flex items-center gap-1.5">🥖 48-Hour Wild Levain</span>
+          <span class="flex items-center gap-1.5">🍯 Pure Kitulgala Treacle</span>
+          <span class="flex items-center gap-1.5">🛵 Warm 7 AM Colombo Delivery</span>
+        </div>
+      </div>
+
+      <!-- Right: Talking Mascot ("Pip the Sourdough Loaf") -->
+      <div class="lg:col-span-5 flex flex-col items-center">
+        <div class="w-full max-w-md bg-parchment/80 border border-espresso/10 rounded-3xl p-6 sm:p-7 shadow-warm flex flex-col md:flex-row items-center gap-5 relative">
+          
+          <!-- Mascot SVG -->
+          <div class="relative flex-shrink-0">
+            <button
+              id="mascot-trigger"
+              type="button"
+              aria-label="Tap Pip the Sourdough Mascot to hear him speak"
+              class="group focus:outline-none cursor-pointer block"
+            >
+              <svg id="pip-svg" class="w-32 h-32 sm:w-36 sm:h-36 mascot-float drop-shadow-md transition-transform group-hover:scale-105" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Warm Steam Wisps -->
+                <path class="steam-1" d="M62 34C59 26 65 20 62 12" stroke="#C86D3B" stroke-width="3" stroke-linecap="round"/>
+                <path class="steam-2" d="M90 28C87 20 93 14 90 6" stroke="#E5A93C" stroke-width="3" stroke-linecap="round"/>
+                <path class="steam-3" d="M118 34C115 26 121 20 118 12" stroke="#C86D3B" stroke-width="3" stroke-linecap="round"/>
+
+                <!-- Tiny Baker Hat -->
+                <path d="M68 54C62 54 58 48 60 42C62 37 68 36 72 38C75 31 84 28 92 31C99 33 103 40 102 46C107 46 111 51 109 56C107 60 101 61 96 60H72C70 60 68 57 68 54Z" fill="#FFFDF9" stroke="#2C1E16" stroke-width="3"/>
+                <rect x="71" y="54" width="34" height="8" rx="3" fill="#E5A93C" stroke="#2C1E16" stroke-width="2.5"/>
+
+                <!-- Sourdough Loaf Body -->
+                <path d="M26 118C26 80 54 58 90 58C126 58 154 80 154 118C154 136 140 146 122 146H58C40 146 26 136 26 118Z" fill="#D98245" stroke="#2C1E16" stroke-width="3.5"/>
+                <!-- Golden Crust Highlight -->
+                <path d="M36 114C36 84 59 66 90 66C116 66 138 79 143 102C132 82 112 73 89 73C61 73 43 90 36 114Z" fill="#EBA35B"/>
+                <!-- Artisan Bread Scoring Cuts -->
+                <path d="M66 67C72 74 75 81 74 88" stroke="#FFFDF9" stroke-width="3.5" stroke-linecap="round"/>
+                <path d="M90 64C94 72 96 79 95 86" stroke="#FFFDF9" stroke-width="3.5" stroke-linecap="round"/>
+                <path d="M113 68C117 75 119 81 118 87" stroke="#FFFDF9" stroke-width="3.5" stroke-linecap="round"/>
+
+                <!-- Cute Eyes -->
+                <circle cx="72" cy="108" r="5.5" fill="#2C1E16"/>
+                <circle cx="74" cy="106" r="2" fill="#FFFDF9"/>
+                <circle cx="108" cy="108" r="5.5" fill="#2C1E16"/>
+                <circle cx="110" cy="106" r="2" fill="#FFFDF9"/>
+
+                <!-- Rosy Cheeks -->
+                <ellipse cx="60" cy="117" rx="7" ry="4.5" fill="#F28B82" opacity="0.75"/>
+                <ellipse cx="120" cy="117" rx="7" ry="4.5" fill="#F28B82" opacity="0.75"/>
+
+                <!-- Animated Mouth -->
+                <path id="pip-mouth" d="M82 117Q90 125 98 117" stroke="#2C1E16" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+
+                <!-- Little Arms -->
+                <path d="M27 115C17 112 14 103 20 98" stroke="#2C1E16" stroke-width="3.5" stroke-linecap="round"/>
+                <path d="M153 115C163 112 166 103 160 98" stroke="#2C1E16" stroke-width="3.5" stroke-linecap="round"/>
+
+                <!-- Little Feet -->
+                <path d="M68 146V157M61 157H73" stroke="#2C1E16" stroke-width="3.5" stroke-linecap="round"/>
+                <path d="M112 146V157M107 157H119" stroke="#2C1E16" stroke-width="3.5" stroke-linecap="round"/>
+              </svg>
+            </button>
+          </div>
+
+          <!-- Mascot Speech Bubble & Controls -->
+          <div class="flex-1 text-center md:text-left">
+            <div class="flex items-center justify-center md:justify-between gap-2 mb-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-crust">Pip the Sourdough</span>
+              <span id="speaking-badge" class="inline-flex items-center gap-1 text-[11px] font-semibold bg-kithul/25 text-espresso px-2 py-0.5 rounded-full">
+                <span>🔊 Speaking</span>
+              </span>
+            </div>
+
+            <div class="speech-bubble relative bg-card border border-espresso/10 rounded-2xl p-4 shadow-sm">
+              <p id="mascot-speech-text" class="text-sm font-medium text-espresso leading-relaxed">
+                "Ayubowan! I'm Pip! Warm Kithul brioche &amp; cardamom knots just left the deck oven—tap below to build your box!"
+              </p>
+            </div>
+
+            <div class="mt-3 flex items-center justify-center md:justify-start gap-2">
+              <button
+                id="speak-again-btn"
+                type="button"
+                class="inline-flex items-center gap-1.5 text-xs font-semibold bg-espresso hover:bg-crust text-white px-3.5 py-2 rounded-full transition cursor-pointer"
+              >
+                <span>💬 Hear Pip Again</span>
+              </button>
+              <span class="text-[11px] text-cocoa">Tap Pip anytime!</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. THREE FEATURES / BENEFITS -->
+  <section id="features" class="py-14 sm:py-20 bg-parchment/60 border-y border-espresso/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-xs font-bold uppercase tracking-widest text-crust">Why Kithul &amp; Crumb</span>
+        <h2 class="mt-2 font-serif text-3xl sm:text-4xl font-bold text-espresso">
+          Old-World Fermentation Meets Island Craft
+        </h2>
+        <p class="mt-3 text-cocoa text-base">
+          Every loaf and laminated pastry is shaped by hand in small batches—never rushed, never frozen.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+        <!-- Feature 1 -->
+        <div class="bg-card border border-espresso/10 rounded-3xl p-7 shadow-warm hover:-translate-y-1 transition">
+          <div class="w-12 h-12 rounded-2xl bg-crust/15 text-crust flex items-center justify-center text-2xl mb-5">
+            ⏳
+          </div>
+          <h3 class="font-serif text-xl font-bold text-espresso mb-2.5">
+            48-Hour Wild Fermentation
+          </h3>
+          <p class="text-sm sm:text-base text-cocoa leading-relaxed">
+            Naturally leavened with our 6-year-old wild starter and zero commercial yeast—creating a blistered crust, airy crumb, and gentle digestion.
+          </p>
+        </div>
+
+        <!-- Feature 2 -->
+        <div class="bg-card border border-espresso/10 rounded-3xl p-7 shadow-warm hover:-translate-y-1 transition">
+          <div class="w-12 h-12 rounded-2xl bg-kithul/25 text-espresso flex items-center justify-center text-2xl mb-5">
+            🌿
+          </div>
+          <h3 class="font-serif text-xl font-bold text-espresso mb-2.5">
+            Single-Origin Sri Lankan Flavors
+          </h3>
+          <p class="text-sm sm:text-base text-cocoa leading-relaxed">
+            We fold true Alba Ceylon cinnamon, smoky Kitulgala Kithul treacle, roasted cashews, and highland butter into every batch.
+          </p>
+        </div>
+
+        <!-- Feature 3 -->
+        <div class="bg-card border border-espresso/10 rounded-3xl p-7 shadow-warm hover:-translate-y-1 transition">
+          <div class="w-12 h-12 rounded-2xl bg-espresso/10 text-espresso flex items-center justify-center text-2xl mb-5">
+            🛵
+          </div>
+          <h3 class="font-serif text-xl font-bold text-espresso mb-2.5">
+            Baked at 4 AM, Delivered Warm
+          </h3>
+          <p class="text-sm sm:text-base text-cocoa leading-relaxed">
+            Your box leaves our ovens just after sunrise and arrives across Colombo 1–15 &amp; suburbs right in time for your morning coffee or tea.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. INTERACTIVE ELEMENT THAT ACTUALLY WORKS: Custom Artisanal Bakery Box Builder -->
+  <section id="box-builder" class="py-16 sm:py-24">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-crust">Interactive Shop</span>
+          <h2 class="mt-2 font-serif text-3xl sm:text-4xl font-bold text-espresso">
+            Build Your Custom Pastry Box
+          </h2>
+          <p class="mt-2 text-cocoa text-base max-w-xl">
+            Mix and match freshly baked loaves and viennoiserie. Pack <strong>6 or more treats</strong> to unlock <strong>Free Colombo Delivery</strong>!
+          </p>
+        </div>
+        <button
+          id="reset-box-btn"
+          type="button"
+          class="self-start md:self-auto text-xs font-semibold text-cocoa hover:text-crust underline underline-offset-4 cursor-pointer"
+        >
+          Clear Box
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- Product Grid (Left 7 cols) -->
+        <div id="bakery-items-grid" class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+          <!-- Rendered dynamically by JS -->
+        </div>
+
+        <!-- Live Box Summary & Order Calculator (Right 5 cols) -->
+        <div class="lg:col-span-5 lg:sticky lg:top-24 bg-card border border-espresso/15 rounded-3xl p-6 sm:p-7 shadow-warmLg">
+          <div class="flex items-center justify-between pb-4 border-b border-espresso/10">
+            <div>
+              <h3 class="font-serif text-xl font-bold text-espresso">Your Bakery Box</h3>
+              <p id="box-count-label" class="text-xs text-cocoa mt-0.5">2 items selected</p>
+            </div>
+            <span class="text-2xl">🧺</span>
+          </div>
+
+          <!-- Free Delivery Progress Bar -->
+          <div class="mt-4 bg-parchment rounded-2xl p-3.5">
+            <div class="flex items-center justify-between text-xs font-semibold mb-1.5">
+              <span id="delivery-goal-text" class="text-espresso">Add 4 more items for FREE delivery!</span>
+              <span id="delivery-goal-fraction" class="text-crust">2 / 6</span>
+            </div>
+            <div class="w-full h-2.5 bg-espresso/10 rounded-full overflow-hidden">
+              <div id="delivery-progress-bar" class="h-full bg-crust rounded-full transition-all duration-300" style="width: 33%"></div>
+            </div>
+          </div>
+
+          <!-- Selected Items List -->
+          <div id="selected-items-list" class="mt-5 space-y-3 max-h-60 overflow-y-auto pr-1">
+            <!-- Rendered dynamically -->
+          </div>
+
+          <!-- Optional Gift Note & Morning Slot -->
+          <div class="mt-5 pt-4 border-t border-espresso/10 space-y-3">
+            <div>
+              <label for="delivery-slot" class="block text-xs font-semibold text-cocoa mb-1">Morning Delivery Window</label>
+              <select id="delivery-slot" class="w-full bg-cream border border-espresso/15 rounded-xl px-3.5 py-2.5 text-sm text-espresso focus:outline-none focus:border-crust">
+                <option value="7:00 AM – 8:30 AM (Early Bird)">7:00 AM – 8:30 AM (Early Bird)</option>
+                <option value="8:30 AM – 10:30 AM (Brunch Warm)">8:30 AM – 10:30 AM (Brunch Warm)</option>
+                <option value="4:00 PM – 5:30 PM (Evening Tea)">4:00 PM – 5:30 PM (Evening Tea)</option>
+              </select>
+            </div>
+            <div>
+              <label for="gift-note" class="block text-xs font-semibold text-cocoa mb-1">Optional Handwritten Box Note</label>
+              <input
+                id="gift-note"
+                type="text"
+                placeholder="e.g., Happy Friday! Enjoy warm with butter."
+                class="w-full bg-cream border border-espresso/15 rounded-xl px-3.5 py-2 text-sm text-espresso placeholder:text-cocoa/50 focus:outline-none focus:border-crust"
+              />
+            </div>
+          </div>
+
+          <!-- Price Breakdown in LKR -->
+          <div class="mt-5 pt-4 border-t border-espresso/10 space-y-2 text-sm">
+            <div class="flex justify-between text-cocoa">
+              <span>Pastries Subtotal</span>
+              <span id="subtotal-lkr" class="font-semibold text-espresso">LKR 2,100</span>
+            </div>
+            <div class="flex justify-between text-cocoa">
+              <span>Colombo Courier</span>
+              <span id="delivery-fee-lkr" class="font-semibold text-espresso">LKR 350</span>
+            </div>
+            <div class="flex justify-between items-baseline pt-2 border-t border-espresso/10">
+              <span class="font-bold text-base text-espresso">Estimated Total</span>
+              <span id="total-lkr" class="font-serif text-2xl font-bold text-crust">LKR 2,450</span>
+            </div>
+          </div>
+
+          <!-- Checkout CTA -->
+          <button
+            id="place-order-btn"
+            type="button"
+            class="mt-5 w-full bg-espresso hover:bg-crust disabled:opacity-40 disabled:cursor-not-allowed text-white font-semibold py-4 px-6 rounded-2xl shadow-warm transition flex items-center justify-center gap-2 cursor-pointer"
+          >
+            <span>Reserve Fresh Bake Box</span>
+            <span>→</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. PRICING IN LKR (3 Tiers) -->
+  <section id="pricing" class="py-16 sm:py-24 bg-parchment/70 border-y border-espresso/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-xs font-bold uppercase tracking-widest text-crust">Weekly Bread Drops</span>
+        <h2 class="mt-2 font-serif text-3xl sm:text-4xl font-bold text-espresso">
+          Simple Weekly Pricing in LKR
+        </h2>
+        <p class="mt-3 text-cocoa text-base">
+          Never run out of real sourdough. Pause, skip, or switch your box anytime with a quick WhatsApp message.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 items-stretch">
+        <!-- Tier 1 -->
+        <div class="bg-card border border-espresso/10 rounded-3xl p-7 sm:p-8 shadow-warm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider text-cocoa">Solo &amp; Couple</span>
+              <span class="text-xl">🥐</span>
+            </div>
+            <h3 class="mt-2 font-serif text-2xl font-bold text-espresso">The Morning Crumb</h3>
+            <div class="mt-4 flex items-baseline gap-1.5">
+              <span class="font-serif text-3xl sm:text-4xl font-bold text-espresso">LKR 2,900</span>
+              <span class="text-sm text-cocoa font-medium">/ week</span>
+            </div>
+            <p class="mt-3 text-sm text-cocoa">
+              Ideal for slow weekend breakfasts and weekday toast rituals.
+            </p>
+            <ul class="mt-6 space-y-3 text-sm text-espresso">
+              <li class="flex items-start gap-2.5">
+                <span class="text-crust font-bold">✓</span>
+                <span>1 Country Sourdough Loaf (800g)</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-crust font-bold">✓</span>
+                <span>2 Ceylon Cinnamon Cardamom Knots</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-crust font-bold">✓</span>
+                <span>Friday 7:30 AM Colombo delivery</span>
+              </li>
+            </ul>
+          </div>
+          <button
+            type="button"
+            data-plan="The Morning Crumb"
+            data-price="LKR 2,900 / week"
+            class="select-plan-btn mt-8 w-full bg-parchment hover:bg-espresso hover:text-white text-espresso font-semibold py-3.5 px-5 rounded-2xl border border-espresso/15 transition cursor-pointer"
+          >
+            Choose Morning Crumb
+          </button>
+        </div>
+
+        <!-- Tier 2 (Most Popular) -->
+        <div class="bg-espresso text-cream rounded-3xl p-7 sm:p-8 shadow-warmLg flex flex-col justify-between relative ring-2 ring-crust">
+          <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-kithul text-espresso text-xs font-bold uppercase tracking-wider px-4 py-1 rounded-full shadow-sm">
+            Most Loved in Colombo
+          </div>
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider text-kithul">Family Favorite</span>
+              <span class="text-xl">🍯</span>
+            </div>
+            <h3 class="mt-2 font-serif text-2xl font-bold text-white">The Baker's Table</h3>
+            <div class="mt-4 flex items-baseline gap-1.5">
+              <span class="font-serif text-3xl sm:text-4xl font-bold text-white">LKR 5,400</span>
+              <span class="text-sm text-cream/75 font-medium">/ week</span>
+            </div>
+            <p class="mt-3 text-sm text-cream/80">
+              Our signature weekly spread with house-whipped spiced butter.
+            </p>
+            <ul class="mt-6 space-y-3 text-sm text-cream/95">
+              <li class="flex items-start gap-2.5">
+                <span class="text-kithul font-bold">✓</span>
+                <span>2 Artisanal Loaves (Country + Kithul Sea Salt)</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-kithul font-bold">✓</span>
+                <span>4 Assorted Morning Pastries</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-kithul font-bold">✓</span>
+                <span>1 Jar Whipped Ceylon Cinnamon Butter</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-kithul font-bold">✓</span>
+                <span>Free Priority 7:00 AM Doorstep Delivery</span>
+              </li>
+            </ul>
+          </div>
+          <button
+            type="button"
+            data-plan="The Baker's Table"
+            data-price="LKR 5,400 / week"
+            class="select-plan-btn mt-8 w-full bg-crust hover:bg-kithul hover:text-espresso text-white font-semibold py-3.5 px-5 rounded-2xl shadow-md transition cursor-pointer"
+          >
+            Choose Baker's Table
+          </button>
+        </div>
+
+        <!-- Tier 3 -->
+        <div class="bg-card border border-espresso/10 rounded-3xl p-7 sm:p-8 shadow-warm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider text-cocoa">Hosts &amp; Studios</span>
+              <span class="text-xl">🥖</span>
+            </div>
+            <h3 class="mt-2 font-serif text-2xl font-bold text-espresso">The Feast &amp; Gather</h3>
+            <div class="mt-4 flex items-baseline gap-1.5">
+              <span class="font-serif text-3xl sm:text-4xl font-bold text-espresso">LKR 9,800</span>
+              <span class="text-sm text-cocoa font-medium">/ week</span>
+            </div>
+            <p class="mt-3 text-sm text-cocoa">
+              Built for Sunday family brunches, creative studios, and boutique offices.
+            </p>
+            <ul class="mt-6 space-y-3 text-sm text-espresso">
+              <li class="flex items-start gap-2.5">
+                <span class="text-crust font-bold">✓</span>
+                <span>3 Artisanal Sourdough &amp; Focaccia Loaves</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-crust font-bold">✓</span>
+                <span>8 Hand-Laminated Croissants &amp; Cruffins</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-crust font-bold">✓</span>
+                <span>Seasonal Passionfruit Curd &amp; Cinnamon Butter</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-crust font-bold">✓</span>
+                <span>Free Split Delivery (Tue &amp; Fri Mornings)</span>
+              </li>
+            </ul>
+          </div>
+          <button
+            type="button"
+            data-plan="The Feast & Gather"
+            data-price="LKR 9,800 / week"
+            class="select-plan-btn mt-8 w-full bg-parchment hover:bg-espresso hover:text-white text-espresso font-semibold py-3.5 px-5 rounded-2xl border border-espresso/15 transition cursor-pointer"
+          >
+            Choose Feast &amp; Gather
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. "HOW WE BUILT THIS" SECTION: AI Agent & Actual Top Prompts -->
+  <section id="how-we-built-this" class="py-16 sm:py-24">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6">
+      <div class="bg-card border border-espresso/15 rounded-3xl p-7 sm:p-10 shadow-warm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-espresso/10">
+          <div>
+            <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-crust">
+              <span>✨ Behind the Oven</span>
+            </span>
+            <h2 class="mt-1.5 font-serif text-3xl font-bold text-espresso">
+              How We Built This
+            </h2>
+          </div>
+          <div class="inline-flex items-center gap-2.5 bg-parchment border border-espresso/10 px-4 py-2.5 rounded-2xl self-start">
+            <span class="text-lg">🤖</span>
+            <div class="text-xs">
+              <div class="text-cocoa font-medium">AI Co-Builder</div>
+              <div class="font-bold text-espresso">Google Gemini (Web Studio)</div>
+            </div>
+          </div>
+        </div>
+
+        <p class="mt-5 text-sm sm:text-base text-cocoa leading-relaxed">
+          From brand concept and custom SVG mascot animation to the interactive LKR pastry box calculator, this entire storefront was designed, coded, and launched in a single 15-minute sprint using these actual prompts:
+        </p>
+
+        <div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-5">
+          <!-- Actual Prompt 1 -->
+          <div class="bg-cream border border-espresso/10 rounded-2xl p-5 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-2.5">
+                <span class="text-xs font-bold uppercase tracking-wider text-crust">Prompt #1 — The Blueprint</span>
+                <button
+                  type="button"
+                  data-copy-target="prompt-text-1"
+                  class="copy-prompt-btn text-xs font-semibold text-cocoa hover:text-espresso bg-card border border-espresso/10 px-2.5 py-1 rounded-lg transition cursor-pointer"
+                >
+                  Copy
+                </button>
+              </div>
+              <p id="prompt-text-1" class="text-xs sm:text-sm text-espresso/90 font-mono leading-relaxed bg-card p-3.5 rounded-xl border border-espresso/5">
+                "make me a website. the website should have: 1. a startup name, tagline and a button, 2. a mascot that speaks at least once, 3. three features or benefits, 4. one interactive element that actually works, 5. pricing in LKR, at least 2 tiers, 6. 'How we built this': my AI agent and top 2-3 prompts, 7. Footer: my name and 'Built in 15 minutes with AI', 8. Live on a public link, and works on a phone. make the startup as some kind of a shop"
+              </p>
+            </div>
+          </div>
+
+          <!-- Actual Prompt 2 -->
+          <div class="bg-cream border border-espresso/10 rounded-2xl p-5 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-2.5">
+                <span class="text-xs font-bold uppercase tracking-wider text-crust">Prompt #2 — Brand &amp; Identity</span>
+                <button
+                  type="button"
+                  data-copy-target="prompt-text-2"
+                  class="copy-prompt-btn text-xs font-semibold text-cocoa hover:text-espresso bg-card border border-espresso/10 px-2.5 py-1 rounded-lg transition cursor-pointer"
+                >
+                  Copy
+                </button>
+              </div>
+              <p id="prompt-text-2" class="text-xs sm:text-sm text-espresso/90 font-mono leading-relaxed bg-card p-3.5 rounded-xl border border-espresso/5">
+                "1. Manthi | 2. artisanal bakery | 3. you can create. you can be creative | 4. actual prompts | 5. nope. you got this"
+              </p>
+            </div>
+            <p class="mt-3 text-xs text-cocoa">
+              Result: Transformed into <strong>Kithul &amp; Crumb</strong> with Pip the talking sourdough loaf, Sri Lankan LKR pricing, and mobile-first responsive styling.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. FOOTER: Manthi — Built in 15 minutes with AI -->
+  <footer class="bg-espresso text-cream py-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-6 text-center sm:text-left">
+      <div>
+        <div class="font-serif text-xl font-bold text-white">
+          Kithul <span class="text-kithul">&amp;</span> Crumb
+        </div>
+        <p class="mt-1 text-xs text-cream/70">
+          Handcrafted Sourdough &amp; Viennoiserie • Colombo, Sri Lanka
+        </p>
+      </div>
+
+      <div class="bg-white/10 border border-white/15 px-5 py-3 rounded-2xl">
+        <p class="text-sm sm:text-base font-semibold text-white">
+          Manthi — <span class="text-kithul">Built in 15 minutes with AI</span>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ORDER / SUBSCRIPTION CONFIRMATION MODAL -->
+  <div id="order-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-espresso/60 backdrop-blur-sm p-4">
+    <div class="bg-card border border-espresso/15 rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-warmLg relative animate-[fadeIn_0.2s_ease-out]">
+      <div class="w-12 h-12 rounded-2xl bg-kithul/25 text-espresso flex items-center justify-center text-2xl mb-4">
+        🥖
+      </div>
+      <h3 id="modal-title" class="font-serif text-2xl font-bold text-espresso">
+        Fresh Bake Reserved!
+      </h3>
+      <p id="modal-subtitle" class="mt-2 text-sm text-cocoa leading-relaxed">
+        Pip has passed your order ticket straight to our bakers in Colombo.
+      </p>
+
+      <div id="modal-details" class="mt-4 bg-parchment rounded-2xl p-4 text-xs sm:text-sm space-y-1.5 text-espresso">
+        <!-- Filled dynamically -->
+      </div>
+
+      <button
+        id="close-modal-btn"
+        type="button"
+        class="mt-6 w-full bg-espresso hover:bg-crust text-white font-semibold py-3.5 rounded-2xl transition cursor-pointer"
+      >
+        Awesome, Back to Bakery
+      </button>
+    </div>
+  </div>
+
+  <!-- INTERACTIVE JAVASCRIPT -->
+  <script>
+    // ==========================================
+    // 1. TALKING MASCOT ("PIP THE SOURDOUGH")
+    // ==========================================
+    const mascotLines = [
+      "Ayubowan! I'm Pip! Warm Kithul brioche & cardamom knots just left the deck oven—tap below to build your box!",
+      "Psst! Pack 6 or more pastries in your box and we'll waive the Colombo delivery fee!",
+      "Our sourdough ferments for a full 48 hours—zero commercial yeast, 100% crispy crust!",
+      "Have you tried the Roasted Pol Sambol & Cheddar Focaccia yet? Absolute perfection with afternoon tea!"
+    ];
+
+    let currentLineIdx = 0;
+    const speechTextEl = document.getElementById('mascot-speech-text');
+    const pipSvgEl = document.getElementById('pip-svg');
+    const pipMouthEl = document.getElementById('pip-mouth');
+    const speakingBadgeEl = document.getElementById('speaking-badge');
+    const speakAgainBtn = document.getElementById('speak-again-btn');
+    const mascotTrigger = document.getElementById('mascot-trigger');
+
+    let mouthInterval = null;
+
+    function animateMascotSpeech(text, useVoice = false) {
+      speechTextEl.textContent = `"${text}"`;
+
+      // Start visual talking animation
+      pipSvgEl.classList.remove('mascot-float');
+      pipSvgEl.classList.add('mascot-talking');
+      speakingBadgeEl.classList.remove('opacity-40');
+
+      let open = false;
+      clearInterval(mouthInterval);
+      mouthInterval = setInterval(() => {
+        open = !open;
+        pipMouthEl.setAttribute(
+          'd',
+          open ? 'M82 116Q90 129 98 116Q90 122 82 116Z' : 'M82 117Q90 125 98 117'
+        );
+      }, 170);
+
+      // Optional Web Speech API when triggered by user tap/click
+      if (useVoice && 'speechSynthesis' in window) {
+        try {
+          window.speechSynthesis.cancel();
+          const utterance = new SpeechSynthesisUtterance(text);
+          utterance.rate = 1.04;
+          utterance.pitch = 1.18;
+          window.speechSynthesis.speak(utterance);
+        } catch (err) {
+          // Graceful fallback to visual bubble only
+        }
+      }
+
+      // Stop mouth movement after ~3.6 seconds
+      setTimeout(() => {
+        clearInterval(mouthInterval);
+        pipMouthEl.setAttribute('d', 'M82 117Q90 125 98 117');
+        pipSvgEl.classList.remove('mascot-talking');
+        pipSvgEl.classList.add('mascot-float');
+        speakingBadgeEl.classList.add('opacity-40');
+      }, 3600);
+    }
+
+    function nextMascotLine(useVoice = true) {
+      currentLineIdx = (currentLineIdx + 1) % mascotLines.length;
+      animateMascotSpeech(mascotLines[currentLineIdx], useVoice);
+    }
+
+    speakAgainBtn.addEventListener('click', () => nextMascotLine(true));
+    mascotTrigger.addEventListener('click', () => nextMascotLine(true));
+
+    // Automatically speak once on initial load
+    window.addEventListener('DOMContentLoaded', () => {
+      setTimeout(() => {
+        animateMascotSpeech(mascotLines[0], false);
+      }, 450);
+    });
+
+    // ==========================================
+    // 2. INTERACTIVE CUSTOM BAKERY BOX BUILDER
+    // ==========================================
+    const bakeryCatalog = [
+      {
+        id: 'kithul-loaf',
+        name: 'Kithul & Sea Salt Sourdough',
+        desc: '48-hr fermented country boule glazed with dark Kitulgala treacle & flaky sea salt.',
+        price: 1450,
+        tag: 'Bestseller',
+        emoji: '🍞'
+      },
+      {
+        id: 'cinnamon-knot',
+        name: 'Ceylon Cinnamon Cardamom Knot',
+        desc: 'Hand-twisted brioche dough swirled with true Alba cinnamon, green cardamom & brown butter.',
+        price: 650,
+        tag: 'Warm Favorite',
+        emoji: '🥨'
+      },
+      {
+        id: 'almond-croissant',
+        name: 'Roasted Cashew & Almond Croissant',
+        desc: '27-layer flaky pastry filled with spiced Sri Lankan cashew frangipane.',
+        price: 850,
+        tag: 'Flaky',
+        emoji: '🥐'
+      },
+      {
+        id: 'pol-sambol-focaccia',
+        name: 'Pol Sambol & Aged Cheddar Focaccia',
+        desc: 'Olive-oil rosemary slab topped with roasted coconut sambol & sharp cheddar.',
+        price: 950,
+        tag: 'Savory',
+        emoji: '🫓'
+      },
+      {
+        id: 'chocolate-babka',
+        name: 'Dark Chocolate & Treacle Babka',
+        desc: 'Braided brioche ribboned with 70% single-estate Sri Lankan dark chocolate.',
+        price: 750,
+        tag: 'Rich',
+        emoji: '🍫'
+      },
+      {
+        id: 'passion-cruffin',
+        name: 'Passionfruit Curd Cruffin',
+        desc: 'Crispy croissant-muffin rolled in vanilla sugar & piped with tangy passionfruit curd.',
+        price: 800,
+        tag: 'Limited',
+        emoji: '🧁'
+      }
+    ];
+
+    // Pre-populate 2 delicious items so the live estimator works immediately
+    let boxQuantities = {
+      'kithul-loaf': 1,
+      'cinnamon-knot': 1,
+      'almond-croissant': 0,
+      'pol-sambol-focaccia': 0,
+      'chocolate-babka': 0,
+      'passion-cruffin': 0
+    };
+
+    const itemsGridEl = document.getElementById('bakery-items-grid');
+    const selectedListEl = document.getElementById('selected-items-list');
+    const navCartCountEl = document.getElementById('nav-cart-count');
+    const boxCountLabelEl = document.getElementById('box-count-label');
+    const deliveryGoalTextEl = document.getElementById('delivery-goal-text');
+    const deliveryGoalFractionEl = document.getElementById('delivery-goal-fraction');
+    const deliveryProgressBarEl = document.getElementById('delivery-progress-bar');
+    const subtotalLkrEl = document.getElementById('subtotal-lkr');
+    const deliveryFeeLkrEl = document.getElementById('delivery-fee-lkr');
+    const totalLkrEl = document.getElementById('total-lkr');
+    const placeOrderBtn = document.getElementById('place-order-btn');
+    const resetBoxBtn = document.getElementById('reset-box-btn');
+
+    function formatLKR(amount) {
+      return 'LKR ' + amount.toLocaleString('en-LK');
+    }
+
+    function renderCatalog() {
+      itemsGridEl.innerHTML = bakeryCatalog
+        .map((item) => {
+          const qty = boxQuantities[item.id] || 0;
+          return `
+            <div class="bg-card border ${qty > 0 ? 'border-crust ring-1 ring-crust/30' : 'border-espresso/10'} rounded-3xl p-5 shadow-warm flex flex-col justify-between transition">
+              <div>
+                <div class="flex items-start justify-between gap-2">
+                  <span class="w-11 h-11 rounded-2xl bg-parchment flex items-center justify-center text-2xl">${item.emoji}</span>
+                  <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-parchment text-cocoa">${item.tag}</span>
+                </div>
+                <h3 class="mt-3.5 font-serif text-lg font-bold text-espresso leading-snug">${item.name}</h3>
+                <p class="mt-1.5 text-xs text-cocoa leading-relaxed">${item.desc}</p>
+              </div>
+
+              <div class="mt-5 pt-3.5 border-t border-espresso/10 flex items-center justify-between">
+                <span class="font-bold text-sm text-espresso">${formatLKR(item.price)}</span>
+
+                <div class="inline-flex items-center gap-2 bg-parchment rounded-full p-1">
+                  <button
+                    type="button"
+                    aria-label="Remove one ${item.name}"
+                    onclick="updateItemQty('${item.id}', -1)"
+                    class="w-7 h-7 rounded-full bg-card hover:bg-espresso hover:text-white text-espresso font-bold text-sm flex items-center justify-center transition cursor-pointer"
+                  >−</button>
+                  <span class="w-5 text-center text-xs font-bold text-espresso">${qty}</span>
+                  <button
+                    type="button"
+                    aria-label="Add one ${item.name}"
+                    onclick="updateItemQty('${item.id}', 1)"
+                    class="w-7 h-7 rounded-full bg-crust hover:bg-espresso text-white font-bold text-sm flex items-center justify-center transition cursor-pointer"
+                  >+</button>
+                </div>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    function renderSummary() {
+      let totalCount = 0;
+      let subtotal = 0;
+      const activeItems = [];
+
+      bakeryCatalog.forEach((item) => {
+        const qty = boxQuantities[item.id] || 0;
+        if (qty > 0) {
+          totalCount += qty;
+          subtotal += qty * item.price;
+          activeItems.push({ ...item, qty });
+        }
+      });
+
+      // Update badges
+      navCartCountEl.textContent = totalCount;
+      boxCountLabelEl.textContent = `${totalCount} ${totalCount === 1 ? 'item' : 'items'} selected`;
+
+      // Update Free Delivery Progress (6 items unlocks free delivery)
+      const target = 6;
+      const pct = Math.min(100, Math.round((totalCount / target) * 100));
+      deliveryProgressBarEl.style.width = `${pct}%`;
+      deliveryGoalFractionEl.textContent = `${Math.min(totalCount, target)} / ${target}`;
+
+      if (totalCount >= target) {
+        deliveryGoalTextEl.textContent = '🎉 Free Colombo Delivery Unlocked!';
+        deliveryProgressBarEl.classList.remove('bg-crust');
+        deliveryProgressBarEl.classList.add('bg-emerald-600');
+      } else {
+        const remaining = target - totalCount;
+        deliveryGoalTextEl.textContent = `Add ${remaining} more ${remaining === 1 ? 'item' : 'items'} for FREE delivery!`;
+        deliveryProgressBarEl.classList.remove('bg-emerald-600');
+        deliveryProgressBarEl.classList.add('bg-crust');
+      }
+
+      // Render Selected Items
+      if (activeItems.length === 0) {
+        selectedListEl.innerHTML = `
+          <div class="text-center py-6 px-3 bg-cream rounded-2xl border border-dashed border-espresso/15">
+            <p class="text-xs text-cocoa">Your pastry box is empty. Tap <strong>+</strong> on any warm bake to start packing!</p>
+          </div>
+        `;
+        placeOrderBtn.disabled = true;
+      } else {
+        placeOrderBtn.disabled = false;
+        selectedListEl.innerHTML = activeItems
+          .map(
+            (item) => `
+            <div class="flex items-center justify-between text-xs sm:text-sm bg-cream px-3 py-2.5 rounded-xl border border-espresso/5">
+              <div class="flex items-center gap-2 min-w-0">
+                <span>${item.emoji}</span>
+                <span class="font-medium text-espresso truncate">${item.name}</span>
+                <span class="text-cocoa font-semibold">×${item.qty}</span>
+              </div>
+              <span class="font-semibold text-espresso ml-2 flex-shrink-0">${formatLKR(item.price * item.qty)}</span>
+            </div>
+          `
+          )
+          .join('');
+      }
+
+      // Calculate Delivery & Total
+      const deliveryFee = totalCount === 0 ? 0 : totalCount >= target ? 0 : 350;
+      const grandTotal = subtotal + deliveryFee;
+
+      subtotalLkrEl.textContent = formatLKR(subtotal);
+      deliveryFeeLkrEl.textContent =
+        totalCount === 0 ? 'LKR 0' : deliveryFee === 0 ? 'FREE (LKR 0)' : formatLKR(deliveryFee);
+      totalLkrEl.textContent = formatLKR(grandTotal);
+    }
+
+    window.updateItemQty = function (id, delta) {
+      const next = Math.max(0, (boxQuantities[id] || 0) + delta);
+      boxQuantities[id] = next;
+      renderCatalog();
+      renderSummary();
+    };
+
+    resetBoxBtn.addEventListener('click', () => {
+      Object.keys(boxQuantities).forEach((k) => (boxQuantities[k] = 0));
+      renderCatalog();
+      renderSummary();
+    });
+
+    // ==========================================
+    // 3. ORDER & SUBSCRIPTION MODAL HANDLERS
+    // ==========================================
+    const orderModal = document.getElementById('order-modal');
+    const modalTitle = document.getElementById('modal-title');
+    const modalSubtitle = document.getElementById('modal-subtitle');
+    const modalDetails = document.getElementById('modal-details');
+    const closeModalBtn = document.getElementById('close-modal-btn');
+
+    function openConfirmationModal(title, subtitle, detailLines) {
+      modalTitle.textContent = title;
+      modalSubtitle.textContent = subtitle;
+      modalDetails.innerHTML = detailLines
+        .map((line) => `<div class="flex justify-between gap-3"><span>${line.label}</span><strong class="text-right">${line.value}</strong></div>`)
+        .join('');
+      orderModal.classList.remove('hidden');
+      orderModal.classList.add('flex');
+    }
+
+    closeModalBtn.addEventListener('click', () => {
+      orderModal.classList.add('hidden');
+      orderModal.classList.remove('flex');
+    });
+
+    orderModal.addEventListener('click', (e) => {
+      if (e.target === orderModal) {
+        orderModal.classList.add('hidden');
+        orderModal.classList.remove('flex');
+      }
+    });
+
+    placeOrderBtn.addEventListener('click', () => {
+      const slot = document.getElementById('delivery-slot').value;
+      const note = document.getElementById('gift-note').value.trim();
+      const totalItems = Object.values(boxQuantities).reduce((a, b) => a + b, 0);
+      const orderNum = 'KC-' + Math.floor(1000 + Math.random() * 9000);
+
+      const details = [
+        { label: 'Order Ticket', value: orderNum },
+        { label: 'Pastries Packed', value: `${totalItems} fresh items` },
+        { label: 'Delivery Window', value: slot },
+        { label: 'Total Payable', value: totalLkrEl.textContent }
+      ];
+      if (note) {
+        details.push({ label: 'Card Note', value: `"${note}"` });
+      }
+
+      openConfirmationModal(
+        'Fresh Bake Box Reserved!',
+        'Pip just pinned your ticket to the oven board. Payment is collected via Cash on Delivery or LankaQR.',
+        details
+      );
+      animateMascotSpeech(`Woohoo! Order ${orderNum} is locked in for fresh morning baking!`, false);
+    });
+
+    document.querySelectorAll('.select-plan-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const plan = btn.getAttribute('data-plan');
+        const price = btn.getAttribute('data-price');
+        openConfirmationModal(
+          `${plan} Selected!`,
+          'Welcome to the Kithul & Crumb weekly bread club. Your first loaf bakes this Friday at 4:00 AM.',
+          [
+            { label: 'Weekly Tier', value: plan },
+            { label: 'Subscription Rate', value: price },
+            { label: 'Flexibility', value: 'Skip or pause anytime' }
+          ]
+        );
+      });
+    });
+
+    // ==========================================
+    // 4. COPY PROMPT BUTTONS IN "HOW WE BUILT THIS"
+    // ==========================================
+    document.querySelectorAll('.copy-prompt-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const targetId = btn.getAttribute('data-copy-target');
+        const text = document.getElementById(targetId).innerText.trim();
+        const tempInput = document.createElement('textarea');
+        tempInput.value = text;
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempInput);
+
+        const original = btn.textContent;
+        btn.textContent = 'Copied!';
+        setTimeout(() => {
+          btn.textContent = original;
+        }, 1600);
+      });
+    });
+
+    // Initial render
+    renderCatalog();
+    renderSummary();
+  </script>
+</body>
+</html>
